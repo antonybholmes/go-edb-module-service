@@ -1,1 +1,0 @@
-go run cmd/genkeys/main.go

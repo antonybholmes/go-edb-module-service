@@ -17,9 +17,6 @@ import (
 )
 
 func RegisterRoutes(r *gin.RouterGroup, rulesMiddleware gin.HandlerFunc) {
-	//
-	// module groups: start
-	//
 
 	moduleGroup := r.Group("/modules")
 	//moduleGroup.Use(jwtMiddleWare,JwtIsAccessTokenMiddleware)
@@ -34,23 +31,13 @@ func RegisterRoutes(r *gin.RouterGroup, rulesMiddleware gin.HandlerFunc) {
 
 	gtfGroup := genomeGroup.Group("/gtfs")
 	gtfGroup.GET("", genomeroutes.GtfsRoute)
-	//gtfGroup.POST("/:id/within", genomeroutes.WithinGenesRoute)
+
 	gtfGroup.POST("/:id/closest", genomeroutes.ClosestGeneRoute)
 	gtfGroup.POST("/:id/annotate", genomeroutes.AnnotateRoute)
 	gtfGroup.POST("/:id/overlap", genomeroutes.OverlappingGenesRoute)
 	gtfGroup.GET("/:id/search", genomeroutes.GeneSearchRoute)
 
-	// mutationsGroup := moduleGroup.Group("/mutations",
-	// 	jwtMiddleWare,
-	// 	JwtIsAccessTokenMiddleware,
-	// 	NewJwtPermissionsMiddleware("rdf"))
-
 	wgsGroup := moduleGroup.Group("/wgs")
-
-	// mutationsGroup.POST("/:assembly/:name",
-	// 	mutationroutes.MutationsRoute)
-	// mutationsGroup.POST("/maf/:assembly",
-	// 	mutationroutes.PileupRoute)
 
 	wgsAssemblyGroup := wgsGroup.Group("/assemblies",
 		rulesMiddleware,
@@ -80,9 +67,6 @@ func RegisterRoutes(r *gin.RouterGroup, rulesMiddleware gin.HandlerFunc) {
 	// protected routes
 	gexProtectedGroup := gexGroup.Group("",
 		rulesMiddleware,
-		//jwtUserMiddleWare,
-		//accessTokenMiddleware,
-		//rdfRoleMiddleware
 	)
 
 	gexProtectedGroup.GET("/datasets",

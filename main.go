@@ -22,7 +22,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/antonybholmes/go-users/client"
-	"github.com/antonybholmes/go-users/middleware"
 	"github.com/antonybholmes/go-users/middleware/access"
 	"github.com/antonybholmes/go-users/session"
 
@@ -144,11 +143,8 @@ func setupMiddleware(r *gin.Engine, cfg *config.AppConfig) {
 }
 
 func registerAppRoutesV1(
-	ctx context.Context,
 	r *gin.Engine,
-	pool *pgxpool.Pool,
 	rulesMiddleware gin.HandlerFunc,
-	claimsParser *middleware.UserJWTParser,
 	appconfig *config.AppConfig) {
 
 	aboutHandler := &AboutHandler{
@@ -161,7 +157,6 @@ func registerAppRoutesV1(
 
 	accountroutes.RegisterRoutes(v1, rulesMiddleware, appconfig)
 	modules.RegisterRoutes(v1, rulesMiddleware)
-
 }
 
 func main() {
@@ -207,6 +202,8 @@ func main() {
 
 	claimsParser := usersmiddleware.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
 
+	originMiddleware := webmiddleware.OriginMiddleware()
+
 	rulesMiddleware := access.AccessTokenRulesMiddleware(claimsParser, re)
 
 	router := gin.New()
@@ -218,11 +215,8 @@ func main() {
 
 	setupMiddleware(router, appconfig)
 
-	registerAppRoutesV1(ctx,
-		router,
-		pool,
+	registerAppRoutesV1(router,
 		rulesMiddleware,
-		claimsParser,
 		appconfig)
 
 	env.Info().Msgf("starting server on %s", appconfig.Server.Port)
