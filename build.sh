@@ -1,0 +1,1 @@
+Cgo-ENABLED=1 GIN_MODE=release BUILD=production go build -o ./deployments/go-edb-server; ./deployments/go-edb-server

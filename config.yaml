@@ -1,0 +1,105 @@
+app:
+  url: https://edb.rdf-lab.org
+  domain: edb.rdf-lab.org
+  logFile: logs/app.log
+  # Server listening address and port. Must use this
+  # to work with Docker and reverse proxies
+
+  email:
+    from: no-reply@edb.rdf-lab.org
+server:
+  port: 0.0.0.0:8080
+  trustedProxies:
+    - 172.16.0.0/12 # Docker bridge gateway
+    - 10.0.0.0/8
+    - 192.168.0.0/16
+    - 127.0.0.1
+    - ::1
+  maxHeaderBytes: 104857600
+  readTimeoutSeconds: 5
+  writeTimeoutSeconds: 10
+  idleTimeoutSeconds: 60
+cache:
+  users:
+    ttlMins: 2
+    maxSize: 1000
+  history:
+    ttlMins: 2
+    maxSize: 1000
+csrf:
+  domains:
+    - localhost:8000
+    - rdf-lab.org
+    - edb.rdf-lab.org
+cors:
+  allowOrigins:
+    - http://localhost:3000
+    - http://localhost:8000
+    - https://localhost:8000
+    - https://edb.rdf-lab.org
+    - https://edb-client-astro.pages.dev
+    - https://edb-client-next.pages.dev
+    - https://edb-client-next.vercel.app
+
+  allowMethods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowHeaders:
+    - Origin
+    - Content-Type
+    - Authorization
+    - X-CSRF-Token
+    - Timezone
+  allowCredentials: true
+  maxAge: 43200
+
+session:
+  name: edb-v3
+  ttlHours: 720
+
+auth:
+  passwordlessTokenTtlMins: 10
+  accessTokenTtlMins: 15
+  otpTokenTtlMins: 15
+  shortTtlMins: 10
+  jwt:
+    issuer: https://edb-api.rdf-lab.org
+
+databases:
+  motifs: data/modules/motifs/motifs-20260612.db
+  wgs: data/modules/wgs/wgs-20260415.db
+  geneconv: data/modules/geneconv/geneconv-20260603.db
+  pathway: data/modules/pathway/pathway-20260527.db
+  gex: data/modules/gex/gex-20260507.db
+  seqs: data/modules/seqs/seqs-20260504.db
+  beds: data/modules/beds/beds-20260504.db
+  genomes: data/modules/genome/genomes.v20261112.db
+  scrnaDir: data/modules/scrna
+  cytobandsDir: data/modules/cytobands
+  dnaDir: data/modules/dna
+  hubsDir: data/modules/hubs
+  mmdb: data/mmdb/GeoLite2-City_20261215/GeoLite2-City.mmdb
+
+aws:
+  sqs:
+    urls:
+      dev:
+        jobs:
+          submit: https://sqs.us-east-1.amazonaws.com/117630446508/edb-jobs-service-test
+        mail: https://sqs.us-east-1.amazonaws.com/117630446508/edb-mail-service-test
+      prod:
+        jobs:
+          submit: https://sqs.us-east-1.amazonaws.com/117630446508/edb-jobs-service
+        mail: https://sqs.us-east-1.amazonaws.com/117630446508/edb-mail-service
+  cloudfront:
+    jobs:
+      domain: https://edb-data.rdf-lab.org
+  ssm:
+    prefix: /edb-server
+
+utils:
+  xlsx:
+    concurrencyLimit: 10
