@@ -174,45 +174,6 @@
           "tokens": [{ "type": "acc", "permissions": ["ngs:view"] }]
         }
       ]
-    },
-    {
-      "path": "/v1/jobs",
-      "methods": [
-        {
-          "types": ["GET"],
-          "tokens": [{ "type": "acc", "permissions": ["jobs:view"] }]
-        }
-      ]
-    },
-    {
-      "path": "/v1/jobs/files/:id/download",
-      "description": "Download a job file",
-      "methods": [
-        {
-          "types": ["GET"],
-          "tokens": [{ "type": "acc", "permissions": ["jobs:download"] }]
-        }
-      ]
-    },
-    {
-      "path": "/v1/jobs/test",
-      "description": "Submit a test job",
-      "methods": [
-        {
-          "types": ["POST"],
-          "tokens": [{ "type": "acc", "permissions": ["crispr:submit"] }]
-        }
-      ]
-    },
-    {
-      "path": "/v1/jobs/crispr",
-      "description": "Submit a CRISPR job",
-      "methods": [
-        {
-          "types": ["POST"],
-          "tokens": [{ "type": "acc", "permissions": ["crispr:submit"] }]
-        }
-      ]
     }
   ]
 }
