@@ -6,8 +6,6 @@ import (
 	"net/http"
 	"time"
 
-	"runtime"
-
 	beddb "github.com/antonybholmes/go-beds/db"
 	cytobanddb "github.com/antonybholmes/go-cytobands/db"
 	dnadb "github.com/antonybholmes/go-dna/db"
@@ -21,15 +19,12 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ssm"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/antonybholmes/go-users/client"
 	"github.com/antonybholmes/go-users/middleware/access"
-	"github.com/antonybholmes/go-users/session"
 
 	"github.com/antonybholmes/go-web"
 	webmiddleware "github.com/antonybholmes/go-web/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/redis/go-redis/v9"
 
 	userdb "github.com/antonybholmes/go-users/db"
 	usersmiddleware "github.com/antonybholmes/go-users/middleware"
@@ -61,10 +56,6 @@ type (
 	AboutHandler struct {
 		Config *config.AppConfig
 	}
-)
-
-var (
-	rdb *redis.Client
 )
 
 func initCaches(cfg *config.AppConfig) {
@@ -105,21 +96,6 @@ func initDatabases(pool *pgxpool.Pool, cfg *config.AppConfig) {
 
 func (h *AboutHandler) aboutHandler(c *gin.Context) {
 	web.MakeDataResp(c, "", h.Config.App.Version)
-}
-
-func (h *AboutHandler) infoHandler(c *gin.Context) {
-
-	validator, err := session.NewValidator(c).CheckClientInfo().Ok()
-
-	if err != nil {
-		web.BadReqResp(c, err)
-		return
-	}
-
-	web.MakeDataResp(c, "", client.InfoResp{
-		Arch:       runtime.GOARCH,
-		ClientInfo: validator.ClientInfo,
-	})
 }
 
 func setupMiddleware(r *gin.Engine, cfg *config.AppConfig) {

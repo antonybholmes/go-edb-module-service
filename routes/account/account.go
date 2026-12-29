@@ -8,7 +8,6 @@ import (
 	"github.com/rs/zerolog/log"
 
 	historycache "github.com/antonybholmes/go-users/cache/history"
-	userdb "github.com/antonybholmes/go-users/db"
 
 	"github.com/antonybholmes/go-web"
 
@@ -57,26 +56,15 @@ func LoginHistoryRoute(c *gin.Context) {
 		return
 	}
 
-	logins, ok := historycache.Get(c.Request.Context(), validator.User.ID)
-
-	if ok {
-		log.Debug().Msgf("Found login history for user %s", validator.User.ID.String())
-		web.MakeDataResp(c, "", logins)
-		return
-	}
-
-	// Oh dear, not in cache, need to fetch from DB
-
 	loginHistory := GetLoginHistory(c)
 
-	logins, err = userdb.LoginHistory(c.Request.Context(), validator.User.ID, loginHistory, false)
+	logins, err := historycache.Get(c.Request.Context(), validator.User.ID, loginHistory)
+
 	if err != nil {
+		log.Debug().Msgf("Login history not found for user %s", validator.User.ID.String())
 		web.BadReqResp(c, err)
 		return
 	}
-
-	// Cache the login history for future requests
-	historycache.Set(c.Request.Context(), validator.User.ID, logins)
 
 	web.MakeDataResp(c, "", logins)
 }
