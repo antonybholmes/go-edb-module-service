@@ -144,6 +144,7 @@ func setupMiddleware(r *gin.Engine, cfg *config.AppConfig) {
 
 func registerAppRoutesV1(
 	r *gin.Engine,
+	originMiddleware gin.HandlerFunc,
 	rulesMiddleware gin.HandlerFunc,
 	appconfig *config.AppConfig) {
 
@@ -151,7 +152,7 @@ func registerAppRoutesV1(
 		Config: appconfig,
 	}
 
-	v1 := r.Group("/v1") //, webmiddleware.ValidateQueryMiddleware())
+	v1 := r.Group("/v1", originMiddleware) //, webmiddleware.ValidateQueryMiddleware())
 
 	v1.GET("/about", aboutHandler.aboutHandler)
 
@@ -202,7 +203,7 @@ func main() {
 
 	claimsParser := usersmiddleware.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
 
-	originMiddleware := webmiddleware.OriginMiddleware()
+	originMiddleware := webmiddleware.VerifyOriginMiddleware(appconfig.Auth.Origin.Secret, env.IsProduction())
 
 	rulesMiddleware := access.AccessTokenRulesMiddleware(claimsParser, re)
 
@@ -216,6 +217,7 @@ func main() {
 	setupMiddleware(router, appconfig)
 
 	registerAppRoutesV1(router,
+		originMiddleware,
 		rulesMiddleware,
 		appconfig)
 

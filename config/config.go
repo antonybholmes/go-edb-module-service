@@ -61,10 +61,9 @@ type AppConfig struct {
 		JWT struct {
 			Issuer string `yaml:"issuer"`
 		} `yaml:"jwt"`
-		PasswordlessTokenTtlMins int `yaml:"passwordlessTokenTtlMins"`
-		AccessTokenTtlMins       int `yaml:"accessTokenTtlMins"`
-		OtpTokenTtlMins          int `yaml:"otpTokenTtlMins"`
-		ShortTtlMins             int `yaml:"shortTtlMins"`
+		Origin struct {
+			Secret string `yaml:"-"`
+		} `yaml:"-"`
 	} `yaml:"auth"`
 	Server struct {
 		Port                string   `yaml:"port"`

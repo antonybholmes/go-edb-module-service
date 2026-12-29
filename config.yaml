@@ -8,7 +8,7 @@ app:
   email:
     from: no-reply@edb.rdf-lab.org
 server:
-  port: 0.0.0.0:8080
+  port: 0.0.0.0:8081
   trustedProxies:
     - 172.16.0.0/12 # Docker bridge gateway
     - 10.0.0.0/8
