@@ -21,7 +21,6 @@ const (
 
 func GetLoginHistory(c *gin.Context) int {
 	loginHistory, err := strconv.Atoi(c.Query("history"))
-
 	if err != nil {
 		loginHistory = DefaultLoginHistory
 	}
@@ -33,7 +32,6 @@ func GetLoginHistory(c *gin.Context) int {
 
 // Read the account session. Can also be used to determin if session is valid
 func UserRoute(c *gin.Context) {
-
 	validator, err := session.
 		NewValidator(c).
 		LoadAuthUserFromToken().
@@ -48,9 +46,7 @@ func UserRoute(c *gin.Context) {
 }
 
 func LoginHistoryRoute(c *gin.Context) {
-
 	validator, err := session.NewValidator(c).LoadBasicUserFromToken().Ok()
-
 	if err != nil {
 		web.BadReqResp(c, err)
 		return
@@ -59,7 +55,6 @@ func LoginHistoryRoute(c *gin.Context) {
 	loginHistory := GetLoginHistory(c)
 
 	logins, err := historycache.Get(c.Request.Context(), validator.User.ID, loginHistory)
-
 	if err != nil {
 		log.Debug().Msgf("Login history not found for user %s", validator.User.ID.String())
 		web.BadReqResp(c, err)
