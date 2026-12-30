@@ -125,10 +125,6 @@ func RegisterRoutes(r *gin.RouterGroup, rulesMiddleware gin.HandlerFunc) {
 	geneConvGroup := moduleGroup.Group("/geneconv")
 	geneConvGroup.POST("/convert/:from/:to", geneconvroutes.ConvertRoute)
 
-	// geneConvGroup.POST("/:species", func(c *gin.Context) {
-	// 	return geneconvroutes.GeneInfoRoute(c, "")
-	// })
-
 	motifsGroup := moduleGroup.Group("/motifs")
 	motifsGroup.GET("/datasets", motifroutes.DatasetsRoute)
 	motifsGroup.POST("/search", motifroutes.SearchRoute)
@@ -141,9 +137,7 @@ func RegisterRoutes(r *gin.RouterGroup, rulesMiddleware gin.HandlerFunc) {
 	pathwayGroup.GET("/datasets", pathwayroutes.DatasetsInfoRoute)
 	pathwayGroup.POST("/overlap", pathwayroutes.PathwayOverlapRoute)
 
-	seqsGroup := moduleGroup.Group("/seqs",
-		rulesMiddleware,
-	)
+	seqsGroup := moduleGroup.Group("/seqs", rulesMiddleware)
 
 	//seqsGroup.GET("/genomes", seqroutes.GenomeRoute)
 	//seqsGroup.GET("/platforms/:assembly", seqroutes.PlatformRoute)

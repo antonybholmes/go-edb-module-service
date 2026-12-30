@@ -14,5 +14,4 @@ func RegisterRoutes(r *gin.RouterGroup,
 
 	accountGroup.GET("", UserRoute)
 	accountGroup.GET("/login-history", LoginHistoryRoute)
-
 }
