@@ -19,15 +19,14 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ssm"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/antonybholmes/go-users/middleware/access"
-
+	useraccess "github.com/antonybholmes/go-users/access"
+	userjwt "github.com/antonybholmes/go-users/jwt"
 	"github.com/antonybholmes/go-web"
 	webmiddleware "github.com/antonybholmes/go-web/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
 	userdb "github.com/antonybholmes/go-users/db"
-	usersmiddleware "github.com/antonybholmes/go-users/middleware"
 
 	awsweb "github.com/antonybholmes/go-web/aws"
 
@@ -171,17 +170,17 @@ func main() {
 
 	initDatabases(pool, appconfig)
 
-	re := access.NewRuleEngine("access-rules.json")
+	re := useraccess.NewRuleEngine("access-rules.json")
 
 	ssmKeyStore := awsauth.NewSSMKeyStore(ssmEdbStore)
 
 	key := ssmKeyStore.CurrrentKey(ctx)
 
-	claimsParser := usersmiddleware.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
+	claimsParser := userjwt.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
 
 	originMiddleware := webmiddleware.VerifyOriginMiddleware(appconfig.Auth.Origin.Secret, env.IsProduction())
 
-	rulesMiddleware := access.AccessTokenRulesMiddleware(claimsParser, re)
+	rulesMiddleware := useraccess.TokenRulesMiddleware(claimsParser, re)
 
 	router := gin.New()
 	router.RedirectTrailingSlash = false // Prevents 301 redirects that break CORS
