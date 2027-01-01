@@ -86,18 +86,11 @@ type AppConfig struct {
 }
 
 const (
-	Name       = "Experiments Server"
-	AppName    = "edb-server"
+	Name       = "Experiments Job Module Service"
+	AppName    = "edb-module-service"
 	ConfigFile = "config.yaml"
 )
 
-var (
-// Copyright contains the copyright string for the application.
-// It will generate the copyright string using the current year and the specified holder.
-// The year will be automatically determined based on the current date so that as app
-// is built, the copyright year will always reflect the current year.
-
-)
 
 func loadYaml() AppConfig {
 	data, err := os.ReadFile(ConfigFile)
@@ -162,10 +155,4 @@ func Load(ctx context.Context,
 	return &cfg
 }
 
-// func Instance() *AppConfig {
-// 	once.Do(func() {
-// 		cfg = load()
-// 	})
-
-// 	return cfg
-// }
+ 
